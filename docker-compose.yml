@@ -1,0 +1,31 @@
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: nexora-backend:local
+    ports:
+      - "8081:8080"
+    env_file:
+      - .env
+    restart: unless-stopped
+    init: true
+    volumes:
+      - nexora_uploads:/app/uploads
+
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: nexora-backend:local
+    command: ["npm", "run", "worker"]
+    env_file:
+      - .env
+    restart: unless-stopped
+    init: true
+    volumes:
+      - nexora_uploads:/app/uploads
+
+volumes:
+  nexora_uploads:
