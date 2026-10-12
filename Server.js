@@ -53,6 +53,10 @@ app.get(
   }
 );
 
+app.get('/testing', (req, res) => {
+    res.send('Hello World');
+}
+
 
 app.listen(PORT, () => {
     console.log(`Server running on ${PORT}`);
