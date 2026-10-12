@@ -42,26 +42,16 @@ app.use('/api/auth', authRoute);
 app.use("/api/document", documentRouter);
 app.use("/api/search", searchRouter);
 
-app.get(
-  "/rate-test",
-  authMiddleware,
-  rateLimitMiddleware,
-  (req, res) => {
-    res.json({
-      message: "Request allowed"
-    });
-  }
-);
+
 
 app.get('/testing', (req, res) => {
     res.send('Hello World');
-}
-
+});
 
 app.listen(PORT, () => {
     console.log(`Server running on ${PORT}`);
     connectDB();
-})
+});
 
 const connectDB = async() =>{
     try{
