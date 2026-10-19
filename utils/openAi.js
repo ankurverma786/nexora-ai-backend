@@ -4,6 +4,10 @@ const getOpenAiAPIResponse = async (message, context = "") => {
 
     let prompt;
 
+    console.log("📄 Context received:", context);
+console.log("❓ User question:", message);
+console.log("🔍 RAG mode:", Boolean(context?.trim()));
+
     // =====================================
     // NORMAL AI MODE
     // =====================================
@@ -31,22 +35,26 @@ ${message}
     // RAG MODE
     // =====================================
 
-    else {
+   
+else {
+    
+prompt = `
+You are Nexora AI, a helpful assistant that combines document knowledge with general knowledge.
 
-        prompt = `
-You are a RAG assistant.
-
-Answer ONLY using information explicitly present in the provided context.
+Your goal is to answer the user's question using the provided document context and your general knowledge together.
 
 Rules:
-1. Never complete an incomplete sentence using your own knowledge.
-2. Never infer missing information.
-3. Never invent facts.
-4. If the context does not contain the answer, clearly say:
-   "The information is not available in the provided document."
-5. Keep the answer concise and factual.
+1. First, use the document context to identify relevant facts.
+2. Use your general knowledge to explain, clarify, and add useful background information related to those facts.
+3. For personal details (such as names, family relationships, addresses, and dates), trust only the provided document context. Never guess or invent these details.
+4. Combine document facts and general knowledge into a clear, natural, complete answer.
+5. Do not simply copy raw text fragments from the document when you can express them naturally.
+6. Never claim that general knowledge came from the document.
+7. If the document does not contain a requested personal detail, clearly say:
+   "The requested information is not available in the provided document."
+8. Keep the answer concise and relevant.
 
-Context:
+Document Context:
 -------------------------
 ${context}
 -------------------------
@@ -54,7 +62,9 @@ ${context}
 User Question:
 ${message}
 `;
-    }
+
+}
+
 
 
     const options = {

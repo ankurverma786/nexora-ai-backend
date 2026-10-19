@@ -62,7 +62,9 @@ export const processDocument = async ({
 
     // 3. Create chunks
     const chunks = createChunks(text);
-    console.log("✅ Chunks created:", chunks.length);
+    console.log("📄 Extracted PDF text:", text);
+console.log("🧩 First chunk:", chunks[0]?.text);
+console.log("📏 Chunk count:", chunks.length);
 
     if (!chunks.length) {
       throw new Error("No chunks generated from PDF");
