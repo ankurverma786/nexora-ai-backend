@@ -1,6 +1,7 @@
-import fs from "fs";
-import { PDFParse } from "pdf-parse";
+
 import Document from "../models/document.js";
+import { extractDocumentText } from "./documentExtraction.service.js";
+
 
 import { createChunks } from "./ChunkService.js";
 import { generateEmbedding } from "./embeddingService.js";
@@ -37,22 +38,14 @@ export const processDocument = async ({
   }
 
   try {
-    // 1. Read PDF
-    const pdfBuffer = fs.readFileSync(file.path);
-    console.log("✅ PDF read");
+    
+    // 1. Extract text from PDF or DOCX
+    const text = await extractDocumentText(file);
 
-    // 2. Extract text
-    const parser = new PDFParse({ data: pdfBuffer });
+    console.log("✅ Document text extracted:", text.length);
 
-    let result;
+    console.log("📄 Extracted text:", text);    
 
-    try {
-      result = await parser.getText();
-    } finally {
-      await parser.destroy();
-    }
-
-    const text = result.text;
 
     console.log("✅ Text extracted:", text.length);
 
@@ -63,8 +56,8 @@ export const processDocument = async ({
     // 3. Create chunks
     const chunks = createChunks(text);
     console.log("📄 Extracted PDF text:", text);
-console.log("🧩 First chunk:", chunks[0]?.text);
-console.log("📏 Chunk count:", chunks.length);
+    console.log("🧩 First chunk:", chunks[0]?.text);
+    console.log("📏 Chunk count:", chunks.length);
 
     if (!chunks.length) {
       throw new Error("No chunks generated from PDF");
